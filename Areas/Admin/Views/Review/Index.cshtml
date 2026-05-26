@@ -1,0 +1,58 @@
+﻿@using Practise4.Models
+@model List<Review>
+<div>
+	<h1>Review Management</h1>
+	<a asp-controller="Review" asp-action="Create" class="btn btn-primary">Add</a>
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th scope="col">#</th>
+				<th scope="col">UserName</th>
+				<th scope="col">Comment</th>
+				<th scope="col">CreateData</th>
+				<th scope="col">ProductId</th>
+				<th scope="col">IsDeleted</th>
+				<th scope="col">Setting</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (Review review in Model)
+			{
+				<tr>
+					<th scope="row">@review.Id</th>
+					<td>@review.UserName</td>
+					<td>@review.Comment</td>
+					<td>@review.CreateData</td>
+					<td>@review.ProductId</td>
+					<td>
+						@if (review.IsDeleted == false)
+						{
+							<span class="text-success">Active</span>
+						}
+						else
+						{
+							<span class="text-danger">Inactive</span>
+						}
+					</td>
+					<td>
+						<div class="d-flex">
+							@if (review.IsDeleted == false)
+							{
+								<form asp-controller="Review" asp-action="SoftDelete" asp-route-id="@review.Id" method="post" style="display:inline;" class="mr-2">
+									<button type="submit" class="btn btn-danger">Delete</button>
+								</form>
+							}
+							else
+							{
+								<form asp-controller="Review" asp-action="Restore" asp-route-id="@review.Id" method="post" style="display:inline;" class="mr-2">
+									<button type="submit" class="btn btn-success">Restore</button>
+								</form>
+							}
+							<a asp-controller="Review" asp-action="Update" asp-route-id="@review.Id" class="btn btn-warning">Update</a>
+						</div>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>
